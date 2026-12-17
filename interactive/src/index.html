@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JANET · Интервалы прогноза</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#baeee9" d="M1 14 10 5 19 10 33 0V17L19 28 10 22 1 31Z"/><path d="M1 22 10 13 19 19 33 8" stroke="#09776e" stroke-width="3" fill="none"/></svg> JANET</div>
+<nav><a href="#forecast">Прогноз</a><a href="#compare">Покрытие</a><a href="#math">Калибровка</a></nav>
+<button id="reset">↺ Сбросить</button></div></header>
+<main class="wrap">
+<section id="forecast">
+<h1>Сколько промахов можно допустить?</h1>
+<p id="desc"></p>
+<div class="panel controls">
+<label>Данные<select id="dataset"></select></label>
+<div><span>Масштаб</span><div class="group" id="models"><button data-v="JANET">JANET</button><button data-v="JANET*">JANET*</button></div></div>
+<label>Цель 1 − α<select id="level"><option value="70">70 %</option><option value="80">80 %</option><option value="90" selected>90 %</option><option value="95">95 %</option></select></label>
+<div class="slider"><label for="k">Порядок ошибки <b id="kLabel"></b></label><div class="row"><button id="minus" aria-label="Уменьшить K">−</button><input id="k" type="range" min="1" value="3"><button id="plus" aria-label="Увеличить K">+</button></div></div>
+</div>
+<div class="panel chart">
+<div class="row between"><div><h2 id="seriesTitle"></h2><p id="units"></p></div>
+<div class="row picker"><button id="prev" aria-label="Предыдущий пример">‹</button><select id="example" aria-label="Тестовая траектория"></select><button id="next" aria-label="Следующий пример">›</button><button id="switch">Найти промах</button></div></div>
+<div id="series" class="plot"></div>
+<div class="legend"><span class="gray">История</span><span class="blue dash">Прогноз</span><span class="pale">Интервал</span><span class="teal">Факт</span><span class="red dot">Промах</span></div>
+<div id="status" aria-live="polite"></div>
+</div>
+</section>
+<section id="compare">
+<div class="row between"><h2>Как меняется результат при росте K</h2>
+<div class="group" id="mode"><button data-v="0">Первое разбиение</button><button data-v="1">Среднее по 10</button></div></div>
+<p id="sample"></p>
+<div class="pair">
+<div class="panel"><h3>Покрытие на тесте</h3><div id="stats" class="legend"></div>
+<div id="coverage" class="plot"></div><p id="coverageText"></p></div>
+<div class="panel"><h3>Ширина интервалов</h3><div id="widthStats" class="legend"></div>
+<div id="width" class="plot"></div><p id="widthText"></p></div>
+</div>
+<p class="hint">Нажмите на график, чтобы выбрать K. Целевая вероятность относится к событию M &lt; K. Полное покрытие требует M = 0, а поточечное учитывает долю отдельных попаданий.</p>
+</section>
+<section id="math">
+<h2>Как проверяется выбранная траектория</h2>
+<p id="calDesc"></p>
+<div class="panel calibration"><div><h3>Распределение калибровочных ошибок</h3>
+<div id="hist" class="plot"></div><div class="legend" id="histKey"></div></div>
+<div id="rank"></div></div>
+<div class="panel" id="proof"></div>
+<details class="panel"><summary>Ошибки по каждому шагу прогноза</summary><div id="table"></div></details>
+<details class="panel"><summary>Данные, модели и ограничения</summary>
+<p id="sizes"></p>
+<p>Берём целые траектории из UCR без меток классов. Прогноз строит гребневая регрессия со штрафом 10. У JANET масштаб предсказывает линейная регрессия на последних шести значениях истории. У JANET* это стандартное отклонение обучающих ошибок для каждого шага.</p>
+<p>Калибровка использует отдельные траектории. Для каждого заранее выбранного K при обменности калибровочных и новой траекторий покрытие составляет не менее 1 − α в среднем по калибровке и новому объекту. На отдельном тесте доля успехов может быть ниже цели. Подбор K по тесту такой гарантии не даёт.</p>
+<p>Здесь сравниваются разные траектории без циклических сдвигов. Разбиения случайные, одни и те же объекты встречаются в разных повторах. Нормированные записи ItalyPowerDemand, TwoLeadECG и FreezerSmallTrain используются для восстановления продолжения сигнала. Нормировка всей записи может содержать информацию о будущем.</p>
+<p>Для каждой траектории ширина усредняется геометрически по шагам, затем арифметически по тестовым траекториям. При выборе десяти разбиений показываются средние этих метрик. Верхний график, таблица и проверка ранга всегда относятся к первому разбиению.</p>
+</details></section>
+<footer>JANET &nbsp; / &nbsp; Конформный прогноз на несколько шагов</footer>
+</main><div id="tip" hidden></div>
+<script>const raw = /*DATA*/;</script><script>/*APP*/</script></body></html>

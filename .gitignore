@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+*.zip
+*.aux
+*.out
+*.log
+*.toc
+*.nav
+*.snm
+*.synctex.gz
+.env
+.env.*
+rerun/
+catboost_info/
